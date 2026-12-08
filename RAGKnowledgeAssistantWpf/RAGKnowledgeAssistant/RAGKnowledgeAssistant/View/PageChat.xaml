@@ -13,8 +13,38 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="100"></RowDefinition>
         </Grid.RowDefinitions>
-        <!--聊天气泡-->
-        <ScrollViewer VerticalScrollBarVisibility="Hidden">
+        <Grid Grid.Row="0">
+            <TextBlock Text="有什么可以帮到你" Height="150" Visibility="{Binding MessageList.Count, Converter={StaticResource CollectionToVisibilityConverter}}"
+                       FontFamily="{StaticResource SecondaryFont}"
+                       FontSize="{StaticResource FirstTitleSize}"
+                       Foreground="{StaticResource PrimaryColor}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       >
+                <TextBlock.RenderTransform>
+                    <ScaleTransform />
+                </TextBlock.RenderTransform>
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsVisible" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:1"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" From="0.8" To="1" Duration="0:0:0.8"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" From="0.8" To="1" Duration="0:0:0.8"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <!--聊天气泡-->
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
             <ItemsControl ItemsSource="{Binding MessageList}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -24,7 +54,7 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="Auto"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border  Width="auto" BorderThickness="0" Margin="3" CornerRadius="8" Padding="5" MaxWidth="400" HorizontalAlignment="Left">
+                            <Border  Width="Auto" BorderThickness="0" Margin="3" CornerRadius="8" Padding="5" MaxWidth="400" HorizontalAlignment="Left">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Style.Triggers>
@@ -41,7 +71,7 @@
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <TextBlock Text="{Binding Content}" Width="auto"  Background="Transparent" Foreground="White" TextWrapping="Wrap" Padding="3"></TextBlock>
+                            <TextBlock Text="{Binding Content}" Width="auto" FontSize="{StaticResource FontNormalSize}"  Background="Transparent" Foreground="White" TextWrapping="Wrap" Padding="3"></TextBlock>
                             </Border>
                         </Grid>
                     </DataTemplate>
@@ -53,6 +83,7 @@
                 </ItemsControl.ItemsPanel>
             </ItemsControl>
         </ScrollViewer>
+        </Grid>
         <!--输入框-->
         <Grid Grid.Row="1" Margin="5,5,5,5">
             <!--输入框-->

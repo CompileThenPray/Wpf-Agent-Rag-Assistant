@@ -1,5 +1,5 @@
 ﻿RAGKnowledgeAssistant
-
+1.0.0.0
 
 winexe
 C#
@@ -12,9 +12,9 @@ TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR
 D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKnowledgeAssistant\RAGKnowledgeAssistant\App.xaml
 7-1699521475
 
-14-460758525
-2231151292626
+21741231306
+2261366931972
 Themes\Colors.xaml;Themes\Fonts.xaml;Themes\GlobalStyles.xaml;Themes\SidebarStyles.xaml;View\MainWindow.xaml;View\PageChat.xaml;View\PageKnowledge.xaml;
 
-False
+True
 

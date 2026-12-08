@@ -5,14 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RAGKnowledgeAssistant"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800" WindowStyle="None"  AllowsTransparency="True"
+        >
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"></ColumnDefinition>
+            <ColumnDefinition Width="Auto"></ColumnDefinition>
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
-       
-        <!--侧边导航栏-->
+        
         <Grid Grid.Column="0" HorizontalAlignment="Left" Width="150" Background="{StaticResource PrimaryColor}">
             <Grid.Style>
                 <Style TargetType="Grid">
@@ -39,13 +39,28 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="30"></RowDefinition>
                 <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
             </Grid.RowDefinitions>
+            <!--伸缩按钮-->
             <ToggleButton Style="{StaticResource NoHighLightToggleButton}" Grid.Row="0" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" Width="50" IsChecked="{Binding IsSideExpanded}">
                 <ToggleButton.Content>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE700;" HorizontalAlignment="Left"></TextBlock>
                 </ToggleButton.Content>
             </ToggleButton>
+            <!--侧边菜单-->
             <ItemsControl Grid.Row="1" ItemsSource="{Binding menuItems}" ItemsPanel="{StaticResource SideMenuItemPanelTemplate}" ItemTemplate="{StaticResource SideMenuItemDataTemplate}" />
+            <!--底部关机按钮-->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
+                <ToggleButton x:Name="PowerTb" Style="{StaticResource NoHighLightToggleButton}" Width="50" BorderThickness="0">
+                    <ToggleButton.Content>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7E8;" FontSize="{StaticResource FontNormalSize}"  ></TextBlock>
+                    </ToggleButton.Content>
+                </ToggleButton>
+                <Popup PlacementTarget="{Binding ElementName=PowerTb}" Placement="Top" StaysOpen="False" IsOpen="{Binding IsChecked, ElementName=PowerTb}">
+                    
+                </Popup>
+            </StackPanel>
+            
         </Grid>
         
         <!--内容显示区-->

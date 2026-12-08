@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "N4YEdZ71MVI=",
+  "dgSpecHash": "fgcVtjpEINA=",
   "success": true,
   "projectFilePath": "D:\\PersonalFiles\\Program\\Wpf-Agent-Rag-Assistant\\RAGKnowledgeAssistantWpf\\RAGKnowledgeAssistant\\RAGKnowledgeAssistant\\RAGKnowledgeAssistant.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\彭鑫\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.data\\26.1.6\\devexpress.data.26.1.6.nupkg.sha512",
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.data.desktop\\26.1.6\\devexpress.data.desktop.26.1.6.nupkg.sha512",
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.drawing\\26.1.6\\devexpress.drawing.26.1.6.nupkg.sha512",
@@ -13,6 +14,8 @@
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.printing.core\\26.1.6\\devexpress.printing.core.26.1.6.nupkg.sha512",
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.wpf.core\\26.1.6\\devexpress.wpf.core.26.1.6.nupkg.sha512",
     "D:\\PersonalFiles\\Tool\\Devexpress26.1\\Offline Packages\\devexpress.wpf.themes.office2019colorful\\26.1.6\\devexpress.wpf.themes.office2019colorful.26.1.6.nupkg.sha512",
+    "C:\\Users\\彭鑫\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\11.0.0\\microsoft.extensions.dependencyinjection.11.0.0.nupkg.sha512",
+    "C:\\Users\\彭鑫\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
     "C:\\Users\\彭鑫\\.nuget\\packages\\microsoft.extensions.objectpool\\8.0.10\\microsoft.extensions.objectpool.8.0.10.nupkg.sha512",
     "C:\\Users\\彭鑫\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
     "C:\\Users\\彭鑫\\.nuget\\packages\\system.configuration.configurationmanager\\8.0.1\\system.configuration.configurationmanager.8.0.1.nupkg.sha512",

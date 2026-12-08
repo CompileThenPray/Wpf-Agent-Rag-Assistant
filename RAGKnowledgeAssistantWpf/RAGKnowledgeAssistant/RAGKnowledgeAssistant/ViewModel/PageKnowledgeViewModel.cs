@@ -1,5 +1,4 @@
-﻿using RAGKnowledgeAssistant.Common;
-using RAGKnowledgeAssistant.Helper;
+﻿using RAGKnowledgeAssistant.Helper;
 using RAGKnowledgeAssistant.Model;
 using System;
 using System.Collections.Generic;
@@ -29,8 +28,8 @@ namespace RAGKnowledgeAssistant.ViewModel
             LoadFileComamnd = new RelayCommand(LoadFile);
             DocumentInfoList = new ObservableCollection<DocumentInfo>()
             {
-                new DocumentInfo("SOP.docx","docx",50,"C:/Test"),
-                new DocumentInfo("众慧文档.docx","docx",50,"C:/Test"),
+                new DocumentInfo("SOP","docx",50,"C:/Test"),
+                new DocumentInfo("众慧文档","docx",50,"C:/Test"),
             };
         }
 
@@ -42,7 +41,7 @@ namespace RAGKnowledgeAssistant.ViewModel
             if (fileDialog.ShowDialog() == DialogResult.OK)
             { 
                 string filePath=fileDialog.FileName;
-                string fileName=Path.GetFileName(filePath);
+                string fileName=Path.GetFileNameWithoutExtension(filePath);
                 string extension=Path.GetExtension(filePath);
                 double fileSize=FileHelper.GetFileSize(filePath);
                 DocumentInfo documentInfo=new DocumentInfo(fileName, extension, fileSize,filePath);

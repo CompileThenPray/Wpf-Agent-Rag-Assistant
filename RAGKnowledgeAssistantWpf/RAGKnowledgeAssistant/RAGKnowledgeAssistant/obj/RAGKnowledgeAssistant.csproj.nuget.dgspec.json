@@ -55,6 +55,14 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "dependencies": {
+            "CommunityToolkit.Mvvm": {
+              "target": "Package",
+              "version": "[8.4.2, )"
+            },
+            "Microsoft.Extensions.DependencyInjection": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
             "devexpress.wpf.core": {
               "target": "Package",
               "version": "[26.1.6, )"

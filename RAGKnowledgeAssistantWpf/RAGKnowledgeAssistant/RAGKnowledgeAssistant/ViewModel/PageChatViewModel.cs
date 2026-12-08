@@ -1,7 +1,10 @@
-﻿using DevExpress.Data.Async;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using DevExpress.Data.Async;
 using DevExpress.XtraPrinting.Native;
 using RAGKnowledgeAssistant.Helper;
 using RAGKnowledgeAssistant.Model;
+using RAGKnowledgeAssistant.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,31 +17,21 @@ using System.Windows.Input;
 
 namespace RAGKnowledgeAssistant.ViewModel
 {
-    public class PageChatViewModel:INotifyPropertyChanged
+    public partial class PageChatViewModel:ObservableObject
     {
-        public ICommand? SendMessageCommand { get; }
-        private ObservableCollection<ChatMessage>? _messageList;
+        public RagApiService ragService;
 
-        public event PropertyChangedEventHandler? PropertyChanged;
 
+        [ObservableProperty]
         private string? _inputText;
 
-        public string? InputText 
-        {
-            get=>  _inputText;
-            set { _inputText = value; OnPropertyChanged(); }
-        }
+        [ObservableProperty]
+        private ObservableCollection<ChatMessage>? _messageList;
 
-        public ObservableCollection<ChatMessage>? MessageList
+        public PageChatViewModel(RagApiService ragApiService)
         {
-            get { return _messageList; }
-            set { _messageList = value;}
-        }
-
-        public PageChatViewModel()
-        {
-            InitialData();
-            SendMessageCommand = new RelayCommand(ExecuteSendMesaage);
+            MessageList = new ObservableCollection<ChatMessage>();
+            ragService =ragApiService;
         }
 
         public void InitialData()
@@ -52,16 +45,14 @@ namespace RAGKnowledgeAssistant.ViewModel
             };
         }
 
-        public void OnPropertyChanged([CallerMemberName]string name=null)
+        [RelayCommand]
+        public async Task SendMessage()
         {
-            PropertyChanged?.Invoke(this,new PropertyChangedEventArgs(name));
-        }
-
-        public void ExecuteSendMesaage(object? parameter)
-        {
-            MessageList?.Add(new ChatMessage(InputText,MessageType.Person));
-            //清空输入框
-            InputText = "";
+            string? question = InputText;
+            InputText = "";//清空输入框
+            MessageList?.Add(new ChatMessage(question, MessageType.Person));
+            AskResponse response = await ragService.AskAsync(question!);
+            MessageList?.Add(new ChatMessage(response.Answer, MessageType.AI));
         }
 
     }

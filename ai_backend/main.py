@@ -93,7 +93,9 @@ def ping():
 
 #问答接口,Post请求。接收用户问题+文档片段，调用大模型返回答案
 @app.post("/ask")
-async def ask(question:str):
+async def ask(questionRequest:QuestionRequest):
+    question=questionRequest.question
+    print("收到用户的问题:"+question)
     #1.向量检索:取出最相关的3个文本块
     retriever=vector_db.as_retriever(search_kwargs={"k":3})
     docs=retriever.invoke(question)

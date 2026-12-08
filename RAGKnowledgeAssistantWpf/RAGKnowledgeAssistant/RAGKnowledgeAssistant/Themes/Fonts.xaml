@@ -4,5 +4,6 @@
     <FontFamily x:Key="SecondaryFont"></FontFamily>
     <system:Double x:Key="FontNormalSize">18</system:Double>
     <system:Double x:Key="FontSecondaryTitleSize">30</system:Double>
+    <system:Double x:Key="FirstTitleSize">40</system:Double>
 
 </ResourceDictionary>

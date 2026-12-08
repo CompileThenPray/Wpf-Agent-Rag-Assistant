@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RAGKnowledgeAssistant")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+74a165efba0fd6136679d24e007892e1ec279e9c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0e3fb010d00bf0ff6cb3290481a09830b42155a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("RAGKnowledgeAssistant")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RAGKnowledgeAssistant")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

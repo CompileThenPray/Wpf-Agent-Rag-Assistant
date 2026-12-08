@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:RAGKnowledgeAssistant"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:helper="clr-namespace:RAGKnowledgeAssistant.Helper"
              StartupUri="View/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -12,6 +13,7 @@
                 <ResourceDictionary Source="/Themes/GlobalStyles.xaml"/>
                 <ResourceDictionary Source="/Themes/SidebarStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <helper:CollectionEmptyToVisibilityConverter x:Key="CollectionToVisibilityConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -59,7 +59,7 @@
                                     <RowDefinition Height="30"></RowDefinition>
                                     <RowDefinition Height="*"></RowDefinition>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Margin="1">
+                                <TextBlock Grid.Row="0" Margin="1" TextWrapping="Wrap">
                                          <Run FontFamily="Segoe MDL2 Assets" Text="&#xE82D;"/>
                                          <Run Text="{Binding Name}"/>
                                 </TextBlock>

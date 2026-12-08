@@ -1,4 +1,5 @@
-﻿using RAGKnowledgeAssistant.ViewModel;
+﻿using Microsoft.Extensions.DependencyInjection;
+using RAGKnowledgeAssistant.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,11 +22,10 @@ namespace RAGKnowledgeAssistant.View
     /// </summary>
     public partial class PageChat : Page
     {
-        PageChatViewModel pageChatViewModel = new PageChatViewModel();
         public PageChat()
         {
             InitializeComponent();
-            this.DataContext= pageChatViewModel;
+            this.DataContext = App.ServiceProvider.GetRequiredService<PageChatViewModel>();
         }
     }
 }
