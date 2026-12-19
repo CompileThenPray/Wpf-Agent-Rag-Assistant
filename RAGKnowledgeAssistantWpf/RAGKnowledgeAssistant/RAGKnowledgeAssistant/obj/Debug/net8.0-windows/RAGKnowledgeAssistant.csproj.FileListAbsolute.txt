@@ -86,3 +86,4 @@ D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKno
 D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKnowledgeAssistant\RAGKnowledgeAssistant\obj\Debug\net8.0-windows\RAGKnowledgeAssistant.pdb
 D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKnowledgeAssistant\RAGKnowledgeAssistant\obj\Debug\net8.0-windows\RAGKnowledgeAssistant.genruntimeconfig.cache
 D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKnowledgeAssistant\RAGKnowledgeAssistant\obj\Debug\net8.0-windows\ref\RAGKnowledgeAssistant.dll
+D:\PersonalFiles\Program\Wpf-Agent-Rag-Assistant\RAGKnowledgeAssistantWpf\RAGKnowledgeAssistant\RAGKnowledgeAssistant\bin\Debug\net8.0-windows\RAGKnowledgeAssistant.runtimeconfig.dev.json

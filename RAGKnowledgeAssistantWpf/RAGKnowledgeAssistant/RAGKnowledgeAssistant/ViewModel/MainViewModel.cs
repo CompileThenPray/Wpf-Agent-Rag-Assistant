@@ -1,4 +1,5 @@
-﻿using DevExpress.Xpf.Editors;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using RAGKnowledgeAssistant.Helper;
 using RAGKnowledgeAssistant.Model;
 using System;
@@ -12,49 +13,66 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using System.Windows.Controls.Primitives;
 
 namespace RAGKnowledgeAssistant.ViewModel
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public partial class MainViewModel :ObservableObject
     {
-        public ICommand MenuClickCommand { get; }
-        public event PropertyChangedEventHandler? PropertyChanged;
+        [ObservableProperty]
         private bool _isSideExpanded=true;
 
         public Action<string>? NavigateAction;
 
-        public ObservableCollection<MenuModel>? menuItems { get; set; }
+        [ObservableProperty]
+        private ObservableCollection<MenuModel>? _menuItems;
 
         public MainViewModel()
         {
             InitialSideMenu();
-            MenuClickCommand = new RelayCommand(MenuExcute);
         }
 
-        public bool IsSideExpanded
-        {
-            get { return _isSideExpanded; } 
-            set { _isSideExpanded = value; OnPropertyChanged(); }
-        }
-
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this,new PropertyChangedEventArgs(name));
-        }
 
         public void InitialSideMenu()
         {
-            menuItems = new ObservableCollection<MenuModel>()
+            MenuItems = new ObservableCollection<MenuModel>()
             {
                 new MenuModel("\uE8F2","对话","\\View\\PageChat.xaml"),
                 new MenuModel("\uE82D","知识库","\\View\\PageKnowledge.xaml"), 
             };
         }
 
-        private void MenuExcute(object? parameter)
+
+        [RelayCommand]
+        private void MenuClick(object? parameter)
         {
             if (parameter is not MenuModel menuModel) return;
             NavigateAction?.Invoke(menuModel.PageUri);
+        }
+
+        [RelayCommand]
+        private void Zoom(object? parameter)
+        {
+            if ((parameter is Popup popup))
+                popup.IsOpen = false;
+            WeakReferenceMessenger.Default.Send(new ToggleWindowMaxmizeMessage());
+        }
+
+        [RelayCommand]
+        private void Min(object? parameter)
+        {
+            if ((parameter is Popup popup))
+                popup.IsOpen = false;
+            WeakReferenceMessenger.Default.Send(new ToggleWindowMinMessage());
+        }
+
+        [RelayCommand]
+        private void Exit(object? parameter)
+        {
+            if ((parameter is Popup popup))
+                popup.IsOpen = false;
+            WeakReferenceMessenger.Default.Send(new ToggleWindowExitMessage());
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using RAGKnowledgeAssistant.ViewModel;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using RAGKnowledgeAssistant.Model;
+using RAGKnowledgeAssistant.ViewModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,7 +28,36 @@ namespace RAGKnowledgeAssistant.View
             {
                 MainFrame.Navigate(new Uri(pageUri,UriKind.Relative));
             };
+            //放大
+            WeakReferenceMessenger.Default.Register<ToggleWindowMaxmizeMessage>(this, (recipient, msg) =>
+            {
+                if (WindowState == WindowState.Maximized)
+                {
+                    WindowState = WindowState.Normal;
+                }
+                else
+                {
+                    WindowState = WindowState.Maximized;
+                }
+            });
+            //缩小
+            WeakReferenceMessenger.Default.Register<ToggleWindowMinMessage>(this, (recipient, msg) =>
+            {
+                WindowState = WindowState.Minimized;
+            });
+            //退出
+            WeakReferenceMessenger.Default.Register<ToggleWindowExitMessage>(this, (recipient, msg) =>
+            {
+                this.Close();
+            });
+        }
 
+        private void Grid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender == e.Source)
+            {
+                this.DragMove();
+            }
         }
     }
 }

@@ -13,7 +13,7 @@
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         
-        <Grid Grid.Column="0" HorizontalAlignment="Left" Width="150" Background="{StaticResource PrimaryColor}">
+        <Grid Grid.Column="0" HorizontalAlignment="Left" Width="150" Background="{StaticResource PrimaryColor}" MouseLeftButtonDown="Grid_MouseLeftButtonDown">
             <Grid.Style>
                 <Style TargetType="Grid">
                     <Style.Triggers>
@@ -48,7 +48,7 @@
                 </ToggleButton.Content>
             </ToggleButton>
             <!--侧边菜单-->
-            <ItemsControl Grid.Row="1" ItemsSource="{Binding menuItems}" ItemsPanel="{StaticResource SideMenuItemPanelTemplate}" ItemTemplate="{StaticResource SideMenuItemDataTemplate}" />
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding MenuItems}" ItemsPanel="{StaticResource SideMenuItemPanelTemplate}" ItemTemplate="{StaticResource SideMenuItemDataTemplate}" />
             <!--底部关机按钮-->
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
                 <ToggleButton x:Name="PowerTb" Style="{StaticResource NoHighLightToggleButton}" Width="50" BorderThickness="0">
@@ -56,8 +56,35 @@
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7E8;" FontSize="{StaticResource FontNormalSize}"  ></TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
-                <Popup PlacementTarget="{Binding ElementName=PowerTb}" Placement="Top" StaysOpen="False" IsOpen="{Binding IsChecked, ElementName=PowerTb}">
-                    
+                <Popup x:Name="OffPopup" PlacementTarget="{Binding ElementName=PowerTb}" Placement="Top" StaysOpen="False" IsOpen="{Binding IsChecked, ElementName=PowerTb}">
+                    <Border Background="White" CornerRadius="5">
+                        <StackPanel>
+                            <MenuItem Height="Auto" Command="{Binding ZoomCommand}" CommandParameter="{Binding ElementName=OffPopup}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE922;" FontSize="10"   Margin="0,3,5,0"></TextBlock>
+                                        <TextBlock Text="缩放" FontFamily="{StaticResource GlobalFont}"></TextBlock>
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem Height="Auto" Command="{Binding MinCommand}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE921;" FontSize="10"  Margin="0,3,5,0"></TextBlock>
+                                        <TextBlock Text="隐藏" FontFamily="{StaticResource GlobalFont}"></TextBlock>
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem Height="Auto" Command="{Binding ExitCommand}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal" >
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" FontSize="8"  Margin="0,3,5,0"></TextBlock>
+                                        <TextBlock Text="退出" FontFamily="{StaticResource GlobalFont}"></TextBlock>
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </StackPanel>
+                    </Border>
                 </Popup>
             </StackPanel>
             
